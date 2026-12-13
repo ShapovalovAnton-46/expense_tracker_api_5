@@ -1,0 +1,27 @@
+﻿info:
+  name: 05 Deposit funds
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{expenseBaseUrl}}/account/2/deposit"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "amount": "500.00"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+

@@ -1,0 +1,28 @@
+﻿info:
+  name: 16 JSON-RPC without authorization
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{expenseBaseUrl}}/rpc"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "jsonrpc": "2.0",
+        "method": "list_records",
+        "params": {
+          "user_id": 3
+        },
+        "id": 101
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

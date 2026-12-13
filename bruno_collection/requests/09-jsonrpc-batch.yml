@@ -1,0 +1,47 @@
+﻿info:
+  name: 09 JSON-RPC batch
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{expenseBaseUrl}}/rpc"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |
+      [
+        {
+          "jsonrpc": "2.0",
+          "method": "create_record",
+          "params": {
+            "user_id": 3,
+            "category_id": 2,
+            "amount": "10.00"
+          },
+          "id": 1
+        },
+        {
+          "jsonrpc": "2.0",
+          "method": "create_record",
+          "params": {
+            "user_id": 3,
+            "category_id": 2,
+            "amount": "15.50"
+          },
+          "id": 2
+        }
+      ]
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+

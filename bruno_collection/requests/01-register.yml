@@ -1,0 +1,22 @@
+info:
+  name: 01 Register user
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{userBaseUrl}}/register'
+  headers:
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "name": "Anton Shapovalov",
+        "username": "anton",
+        "password": "StrongPass123"
+      }
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true

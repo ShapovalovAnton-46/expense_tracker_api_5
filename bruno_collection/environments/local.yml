@@ -1,0 +1,25 @@
+﻿name: local
+variables:
+  - name: userBaseUrl
+    value: http://127.0.0.1:8002
+    description: ""
+  - name: expenseBaseUrl
+    value: http://127.0.0.1:8003
+    description: ""
+  - name: username
+    value: anton_lab5
+    description: ""
+  - name: password
+    value: ""
+    description: ""
+  - name: accessToken
+    value: ""
+    description: ""
+  - name: categoryId
+    value: "2"
+    description: ""
+  - name: accountId
+    value: "2"
+    description: ""
+
+

@@ -1,0 +1,20 @@
+info:
+  name: 14 request
+  type: grpc
+  seq: 15
+
+grpc:
+  url: http://127.0.0.1:50051
+  method: /auth.AuthService/ValidateToken
+  methodType: unary
+  protoFilePath: ../proto/auth.proto
+  metadata:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  message:
+    - title: message 1
+      message: |-
+        {
+          "token": "{{accessToken}}"
+        }
+  auth: inherit

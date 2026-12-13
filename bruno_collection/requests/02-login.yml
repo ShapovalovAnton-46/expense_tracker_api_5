@@ -1,0 +1,25 @@
+info:
+  name: 02 Login and get JWT
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{userBaseUrl}}/login"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |
+      {
+        "username": "anton",
+        "password": "StrongPass123"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
