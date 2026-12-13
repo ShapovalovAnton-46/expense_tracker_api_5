@@ -1,0 +1,78 @@
+services:
+  user-db:
+    image: postgres:16-alpine
+    container_name: lab5_user_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${USER_DB:-users_db}
+      POSTGRES_USER: ${POSTGRES_USER:-expense_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5434:5432"
+    volumes:
+      - user_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  expense-db:
+    image: postgres:16-alpine
+    container_name: lab5_expense_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${EXPENSE_DB:-expenses_db}
+      POSTGRES_USER: ${POSTGRES_USER:-expense_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5435:5432"
+    volumes:
+      - expense_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.user
+    container_name: lab5_user_service
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-expense_user}:${POSTGRES_PASSWORD}@user-db:5432/${USER_DB:-users_db}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      GRPC_PORT: "50051"
+    ports:
+      - "8002:8000"
+      - "50051:50051"
+    depends_on:
+      user-db:
+        condition: service_healthy
+
+  expense-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.expense
+    container_name: lab5_expense_service
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-expense_user}:${POSTGRES_PASSWORD}@expense-db:5432/${EXPENSE_DB:-expenses_db}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      USER_GRPC_TARGET: user-service:50051
+    ports:
+      - "8003:8000"
+    depends_on:
+      expense-db:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+
+volumes:
+  user_db_data:
+    name: lab5_user_db_data
+  expense_db_data:
+    name: lab5_expense_db_data
